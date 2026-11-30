@@ -651,10 +651,10 @@ Public Class WKDT030BDBAccess
         sql.AppendLine("         when gs = 3 then")
         sql.AppendLine("            case") ' 就職欄
         sql.AppendLine("                when substring(frinengetu,1,4) = nyunen then '1'")
-        sql.AppendLine("                else '2'")
+        sql.AppendLine("                else '2'") 'gs = 3（税務署提出用）の場合："1"または"2"を設定
         sql.AppendLine("             end")
         sql.AppendLine("         when substring(frinengetu,1,4) = nyunen then '＊'")
-        sql.AppendLine("        else ''")
+        sql.AppendLine("        else ''") 'gs = 1（受給者交付用） または 2（保存用） の場合："＊"または""を設定
         sql.AppendLine("    end shushokuran")
         '2026/11/11 ADD E N D
         'sql.AppendLine("  , case") ' 退職欄
