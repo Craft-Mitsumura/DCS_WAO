@@ -483,7 +483,10 @@ Public Class WKDT020BDBAccess
         sql.AppendLine("  , '給与・賞与'") ' 種別
         sql.AppendLine("  , fkinzem") ' 支払金額
         sql.AppendLine("  , zeigak") ' 源泉徴収税額
-        sql.AppendLine("  , '年末調整未済'") ' 摘要欄
+        '2026/12/08 ADD START
+        'sql.AppendLine("  , '年末調整未済'") ' 摘要欄
+        sql.AppendLine("  , '年末調整未済' tekiyoran") ' 摘要欄
+        '2026/12/08 ADD E N D
         sql.AppendLine("  , nm.otsuran") ' 乙欄
         sql.AppendLine("  , case") ' 就職欄
         sql.AppendLine("        when substring(frinengetu,1,4) = nyunen then '＊'")

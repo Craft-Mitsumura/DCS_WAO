@@ -315,6 +315,26 @@ Public Class frmWKDT030B
             If CnvStr(row("chohyoshurui")) = "税務署提出用" Then
                 row("mukou") = 0
             End If
+
+            '2026/12/08 ADD START
+
+            Dim shushoku As String = CnvStr(row("shushokuran"))
+
+            If shushoku = "＊" OrElse shushoku = "1" Then
+
+                ' 摘要欄を「中途就」に変更
+                row("tekiyoran") = "中途就"
+
+                ' 就職欄をブランクまたは2に変更
+                If shushoku = "＊" Then
+                    row("shushokuran") = ""
+                ElseIf shushoku = "1" Then
+                    row("shushokuran") = "2"
+                End If
+
+            End If
+
+            '2026/12/08 ADD E N D
         Next
 
         Dim msg As New StringBuilder()

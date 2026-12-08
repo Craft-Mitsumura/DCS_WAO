@@ -193,6 +193,29 @@ Public Class frmWKDT010B
                 row("mukou") = 0
             End If
             '2026/11/11 ADD E N D
+
+            '2026/12/08 ADD START
+
+            Dim shushoku As String = row("shushokuran").ToString()
+            Dim taishoku As String = row("taishokuran").ToString()
+
+            If (shushoku = "＊" OrElse shushoku = "1") AndAlso
+               (taishoku = "＊" OrElse taishoku = "1") Then
+
+                ' 摘要欄を「中途就」に変更
+                row("tekiyoran") = "中途就"
+
+                ' 就職欄をブランクまたは2に変更
+                If shushoku = "＊" Then
+                    row("shushokuran") = ""
+                ElseIf shushoku = "1" Then
+                    row("shushokuran") = "2"
+                End If
+
+            End If
+
+            '2026/12/08 ADD E N D
+
         Next
 
         Dim msg As New StringBuilder()

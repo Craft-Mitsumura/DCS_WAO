@@ -306,6 +306,22 @@ Public Class frmWKDT020B
                 Dim nyutainen As String = (nyutaiwareki Mod 100).ToString("00")
                 row("nyutaishabi") = nyutainen & nyutaishabi.Substring(4, 4)
             End If
+
+            '2026/12/08 ADD START
+
+            Dim shushoku As String = CnvStr(row("shushokuran"))
+
+            If shushoku = "＊" Then
+                ' 摘要欄を「中途就」に変更
+                row("tekiyoran") = "中途就"
+
+                ' 就職欄をブランクに変更
+                row("shushokuran") = ""
+
+            End If
+
+            '2026/12/08 ADD E N D
+
         Next
 
         Dim msg As New StringBuilder()
